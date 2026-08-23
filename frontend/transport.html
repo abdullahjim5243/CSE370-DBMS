@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transport | Smart Transport System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                Smart Transport
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="transport.html">Transport</a></li>
+                <li><a href="stops.html">Stops</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="#">Fare</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="contact-btn">Contact Us</button>
+                <button class="login-btn">Login</button>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Transport Page -->
+    <main>
+
+        <section class="page-header">
+
+            <h1>Transport</h1>
+
+            <p>
+                Manage and view available public transportation.
+            </p>
+
+            <button class="primary-btn" onclick="openTransportForm()">
+                + Add Transport
+            </button>
+
+        </section>
+
+
+        <!-- Transport List -->
+        <section class="data-section">
+
+            <h2>Available Transport</h2>
+
+            <div id="transport-list" class="data-container">
+
+                <!-- Transport Card -->
+                <div class="data-card" id="transport-1">
+
+                    <div>
+                        <h3 id="transport-name-1">
+                            Dhaka Bus
+                        </h3>
+
+                        <p>
+                            Type:
+                            <span id="transport-type-1">
+                                Bus
+                            </span>
+                        </p>
+
+                        <p>
+                            Company:
+                            <span id="transport-company-1">
+                                Sample Transport
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="card-actions">
+
+                        <button
+                            class="view-btn"
+                            onclick="viewTransport(1)"
+                        >
+                            View
+                        </button>
+
+                        <button
+                            class="edit-btn"
+                            onclick="editTransport(1)"
+                        >
+                            Edit
+                        </button>
+
+                        <button
+                            class="delete-btn"
+                            onclick="deleteTransport(1)"
+                        >
+                            Delete
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Add / Edit Transport Form -->
+        <section
+            id="transport-form"
+            class="form-section hidden"
+        >
+
+            <h2>Add Transport</h2>
+
+            <form id="add-transport-form">
+
+                <div class="form-group">
+
+                    <label for="transport-name">
+                        Transport Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="transport-name"
+                        name="transport-name"
+                        placeholder="Enter transport name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="transport-type">
+                        Transport Type
+                    </label>
+
+                    <select
+                        id="transport-type"
+                        name="transport-type"
+                        required
+                    >
+
+                        <option value="">
+                            Select type
+                        </option>
+
+                        <option value="Bus">
+                            Bus
+                        </option>
+
+                        <option value="Train">
+                            Train
+                        </option>
+
+                        <option value="Metro">
+                            Metro
+                        </option>
+
+                        <option value="Launch">
+                            Launch
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="transport-company">
+                        Company
+                    </label>
+
+                    <input
+                        type="text"
+                        id="transport-company"
+                        name="transport-company"
+                        placeholder="Enter company name"
+                    >
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Transport
+                    </button>
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="closeTransportForm()"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Smart Public Transport System
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

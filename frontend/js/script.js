@@ -41,3 +41,393 @@ async function apiRequest(endpoint, options = {}) {
         throw error;
     }
 }
+
+
+
+
+// =========================
+// Day 2 
+
+
+
+
+// =========================
+// Transport Form
+// =========================
+
+function openTransportForm() {
+    const form = document.getElementById("transport-form");
+
+    if (form) {
+        form.classList.remove("hidden");
+
+        form.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+}
+
+
+function closeTransportForm() {
+    const form = document.getElementById("transport-form");
+
+    if (form) {
+        form.classList.add("hidden");
+    }
+}
+
+
+// =========================
+// Add Transport Form Submit
+// =========================
+
+const transportForm = document.getElementById("add-transport-form");
+
+if (transportForm) {
+
+    transportForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("transport-name").value;
+        const type = document.getElementById("transport-type").value;
+        const company = document.getElementById("transport-company").value;
+
+        console.log("Transport Information:");
+        console.log("Name:", name);
+        console.log("Type:", type);
+        console.log("Company:", company);
+
+        alert("Transport information saved successfully!");
+
+        transportForm.reset();
+
+        closeTransportForm();
+    });
+}
+// =========================
+// View Transport
+// =========================
+
+function viewTransport(id) {
+
+    const name = document.getElementById(`transport-name-${id}`).textContent;
+    const type = document.getElementById(`transport-type-${id}`).textContent;
+    const company = document.getElementById(`transport-company-${id}`).textContent;
+
+    alert(
+        `Transport Details\n\n` +
+        `Name: ${name}\n` +
+        `Type: ${type}\n` +
+        `Company: ${company}`
+    );
+}
+
+
+// =========================
+// Edit Transport
+// =========================
+
+function editTransport(id) {
+
+    const name = document.getElementById(`transport-name-${id}`).textContent;
+    const type = document.getElementById(`transport-type-${id}`).textContent;
+    const company = document.getElementById(`transport-company-${id}`).textContent;
+
+    document.getElementById("transport-name").value = name;
+    document.getElementById("transport-type").value = type;
+    document.getElementById("transport-company").value = company;
+
+    openTransportForm();
+
+    document.querySelector("#transport-form h2").textContent =
+        "Edit Transport";
+}
+
+
+// =========================
+// Delete Transport
+// =========================
+
+function deleteTransport(id) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this transport?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    const transport = document.getElementById(`transport-${id}`);
+
+    if (transport) {
+        transport.remove();
+    }
+
+    alert("Transport deleted successfully!");
+}
+// =========================
+// Stops Form
+// =========================
+
+function openStopForm() {
+    const form = document.getElementById("stop-form");
+
+    if (form) {
+        form.classList.remove("hidden");
+
+        form.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+}
+
+
+function closeStopForm() {
+    const form = document.getElementById("stop-form");
+
+    if (form) {
+        form.classList.add("hidden");
+    }
+}
+
+
+// =========================
+// Add Stop Form Submit
+// =========================
+
+const stopForm = document.getElementById("add-stop-form");
+
+if (stopForm) {
+
+    stopForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("stop-name").value;
+        const location = document.getElementById("stop-location").value;
+
+        console.log("Stop Information:");
+        console.log("Name:", name);
+        console.log("Location:", location);
+
+        alert("Stop information saved successfully!");
+
+        stopForm.reset();
+
+        closeStopForm();
+    });
+}
+
+
+// =========================
+// View Stop
+// =========================
+
+function viewStop(id) {
+
+    const name =
+        document.getElementById(`stop-name-${id}`).textContent;
+
+    const location =
+        document.getElementById(`stop-location-${id}`).textContent;
+
+    alert(
+        `Stop Details\n\n` +
+        `Name: ${name}\n` +
+        `Location: ${location}`
+    );
+}
+
+
+// =========================
+// Edit Stop
+// =========================
+
+function editStop(id) {
+
+    const name =
+        document.getElementById(`stop-name-${id}`).textContent;
+
+    const location =
+        document.getElementById(`stop-location-${id}`).textContent;
+
+    document.getElementById("stop-name").value = name;
+    document.getElementById("stop-location").value = location;
+
+    openStopForm();
+
+    document.querySelector("#stop-form h2").textContent =
+        "Edit Stop";
+}
+
+
+// =========================
+// Delete Stop
+// =========================
+
+function deleteStop(id) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this stop?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    const stop = document.getElementById(`stop-${id}`);
+
+    if (stop) {
+        stop.remove();
+    }
+
+    alert("Stop deleted successfully!");
+}
+// =========================
+// Routes Form
+// =========================
+
+function openRouteForm() {
+    const form = document.getElementById("route-form");
+
+    if (form) {
+        form.classList.remove("hidden");
+
+        form.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+}
+
+
+function closeRouteForm() {
+    const form = document.getElementById("route-form");
+
+    if (form) {
+        form.classList.add("hidden");
+    }
+}
+
+
+// =========================
+// Add Route Form Submit
+// =========================
+
+const routeForm = document.getElementById("add-route-form");
+
+if (routeForm) {
+
+    routeForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("route-name").value;
+
+        const origin =
+            document.getElementById("route-origin").value;
+
+        const destination =
+            document.getElementById("route-destination").value;
+
+        const transport =
+            document.getElementById("route-transport").value;
+
+        console.log("Route Information:");
+        console.log("Name:", name);
+        console.log("Origin:", origin);
+        console.log("Destination:", destination);
+        console.log("Transport:", transport);
+
+        alert("Route information saved successfully!");
+
+        routeForm.reset();
+
+        closeRouteForm();
+    });
+}
+
+
+// =========================
+// View Route
+// =========================
+
+function viewRoute(id) {
+
+    const name =
+        document.getElementById(`route-name-${id}`).textContent;
+
+    const origin =
+        document.getElementById(`route-origin-${id}`).textContent;
+
+    const destination =
+        document.getElementById(`route-destination-${id}`).textContent;
+
+    const transport =
+        document.getElementById(`route-transport-${id}`).textContent;
+
+    alert(
+        `Route Details\n\n` +
+        `Route: ${name}\n` +
+        `From: ${origin}\n` +
+        `To: ${destination}\n` +
+        `Transport: ${transport}`
+    );
+}
+
+
+// =========================
+// Edit Route
+// =========================
+
+function editRoute(id) {
+
+    const name =
+        document.getElementById(`route-name-${id}`).textContent;
+
+    const origin =
+        document.getElementById(`route-origin-${id}`).textContent;
+
+    const destination =
+        document.getElementById(`route-destination-${id}`).textContent;
+
+    const transport =
+        document.getElementById(`route-transport-${id}`).textContent;
+
+    document.getElementById("route-name").value = name;
+    document.getElementById("route-origin").value = origin;
+    document.getElementById("route-destination").value = destination;
+    document.getElementById("route-transport").value = transport;
+
+    openRouteForm();
+
+    document.querySelector("#route-form h2").textContent =
+        "Edit Route";
+}
+
+
+// =========================
+// Delete Route
+// =========================
+
+function deleteRoute(id) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this route?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    const route =
+        document.getElementById(`route-${id}`);
+
+    if (route) {
+        route.remove();
+    }
+
+    alert("Route deleted successfully!");
+}

@@ -431,3 +431,184 @@ function deleteRoute(id) {
 
     alert("Route deleted successfully!");
 }
+// =========================
+// DAY 3 START
+// Passenger + Profile + Student Verification + Fare
+// =========================
+
+
+// =========================
+// Passenger Registration
+// =========================
+
+const passengerForm = document.getElementById(
+    "passenger-registration-form"
+);
+
+if (passengerForm) {
+
+    passengerForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("passenger-name").value;
+
+        const email =
+            document.getElementById("passenger-email").value;
+
+        const phone =
+            document.getElementById("passenger-phone").value;
+
+        console.log("Passenger Information:");
+        console.log("Name:", name);
+        console.log("Email:", email);
+        console.log("Phone:", phone);
+
+        alert("Passenger registered successfully!");
+
+        passengerForm.reset();
+    });
+}
+
+
+// =========================
+// Profile
+// =========================
+
+const profileForm = document.getElementById("profile-form");
+
+if (profileForm) {
+
+    profileForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("profile-name").value;
+
+        const email =
+            document.getElementById("profile-email").value;
+
+        const phone =
+            document.getElementById("profile-phone").value;
+
+        console.log("Profile Updated:");
+        console.log("Name:", name);
+        console.log("Email:", email);
+        console.log("Phone:", phone);
+
+        alert("Profile updated successfully!");
+    });
+}
+
+
+// =========================
+// Student Verification
+// =========================
+
+const studentVerificationForm =
+    document.getElementById("student-verification-form");
+
+if (studentVerificationForm) {
+
+    studentVerificationForm.addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("student-name").value;
+
+            const studentId =
+                document.getElementById("student-id").value;
+
+            const institution =
+                document.getElementById("institution").value;
+
+            console.log("Student Verification:");
+            console.log("Name:", name);
+            console.log("Student ID:", studentId);
+            console.log("Institution:", institution);
+
+            alert(
+                "Student verification request submitted successfully!"
+            );
+
+            studentVerificationForm.reset();
+        }
+    );
+}
+
+
+// =========================
+// Fare Search
+// =========================
+
+const fareSearchForm =
+    document.getElementById("fare-search-form");
+
+if (fareSearchForm) {
+
+    fareSearchForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const origin =
+            document.getElementById("fare-origin").value;
+
+        const destination =
+            document.getElementById("fare-destination").value;
+
+        const transport =
+            document.getElementById("fare-transport").value;
+
+        const studentFare =
+            document.getElementById("student-fare").value;
+
+        console.log("Fare Search:");
+        console.log("Origin:", origin);
+        console.log("Destination:", destination);
+        console.log("Transport:", transport);
+        console.log("Student Fare:", studentFare);
+
+        const result =
+            document.getElementById("fare-result");
+
+        if (result) {
+
+            result.classList.remove("hidden");
+
+            result.innerHTML = `
+                <h2>Fare Result</h2>
+
+                <p>
+                    <strong>From:</strong> ${origin}
+                </p>
+
+                <p>
+                    <strong>To:</strong> ${destination}
+                </p>
+
+                <p>
+                    <strong>Transport:</strong> ${transport}
+                </p>
+
+                <p>
+                    <strong>Student Fare:</strong> ${studentFare}
+                </p>
+
+                <p>
+                    Fare information found successfully.
+                </p>
+            `;
+        }
+
+    });
+}
+
+
+// =========================
+// DAY 3 END
+// =========================

@@ -612,3 +612,110 @@ if (fareSearchForm) {
 // =========================
 // DAY 3 END
 // =========================
+
+// =========================
+// DAY 4 — FARE TRACKER
+// =========================
+
+const fareTrackerForm =
+    document.getElementById("fare-tracker-form");
+
+if (fareTrackerForm) {
+
+    fareTrackerForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const origin =
+            document.getElementById("tracker-origin").value;
+
+        const destination =
+            document.getElementById("tracker-destination").value;
+
+        const transport =
+            document.getElementById("tracker-transport").value;
+
+        const actualFare =
+            document.getElementById("actual-fare").value;
+
+        console.log("Fare Report:");
+        console.log("Origin:", origin);
+        console.log("Destination:", destination);
+        console.log("Transport:", transport);
+        console.log("Actual Fare:", actualFare);
+
+        alert(
+            "Fare reported successfully!\n\n" +
+            "From: " + origin + "\n" +
+            "To: " + destination + "\n" +
+            "Transport: " + transport + "\n" +
+            "Actual Fare: Tk " + actualFare
+        );
+
+        fareTrackerForm.reset();
+    });
+}
+// =========================
+// View Fare Information
+// =========================
+
+function viewFareInformation() {
+
+    alert(
+        "Fare Information\n\n" +
+        "Route: Mirpur → Motijheel\n" +
+        "Transport: Bus\n" +
+        "Fare Range: Tk 20 - Tk 40\n" +
+        "Average Fare: Tk 30"
+    );
+}
+// =========================
+// DAY 4 — FORUM
+// =========================
+
+
+// =========================
+// Post Question
+// =========================
+
+const forumQuestionForm =
+    document.getElementById("forum-question-form");
+
+if (forumQuestionForm) {
+
+    forumQuestionForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const question =
+            document.getElementById("question-title").value;
+
+        const details =
+            document.getElementById("question-details").value;
+
+        console.log("Forum Question:");
+        console.log("Question:", question);
+        console.log("Details:", details);
+
+        alert(
+            "Question posted successfully!\n\n" +
+            "Question: " + question
+        );
+
+        forumQuestionForm.reset();
+    });
+}
+
+
+// =========================
+// View Replies
+// =========================
+
+function viewReplies() {
+
+    alert(
+        "Replies\n\n" +
+        "Reply 1: You can use the available bus services.\n\n" +
+        "Reply 2: Check the route information for the latest details."
+    );
+}

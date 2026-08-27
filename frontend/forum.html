@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Forum | Smart Transport System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                Smart Transport
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="transport.html">Transport</a></li>
+                <li><a href="stops.html">Stops</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="passenger.html">Passenger</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="fare.html">Fare</a></li>
+                <li><a href="fare-tracker.html">Fare Tracker</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="login-btn">Login</button>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Forum -->
+    <main>
+
+        <section class="page-header">
+
+            <h1>Transport Forum</h1>
+
+            <p>
+                Ask questions and share information about public transport.
+            </p>
+
+        </section>
+
+
+        <!-- Ask Question -->
+        <section class="form-section">
+
+            <h2>Ask a Question</h2>
+
+            <form id="forum-question-form">
+
+                <div class="form-group">
+
+                    <label for="question-title">
+                        Question
+                    </label>
+
+                    <input
+                        type="text"
+                        id="question-title"
+                        placeholder="Enter your question"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="question-details">
+                        Details
+                    </label>
+
+                    <input
+                        type="text"
+                        id="question-details"
+                        placeholder="Describe your question"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+                        Post Question
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="cancel-btn">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Questions -->
+        <section class="data-section">
+
+            <h2>Questions</h2>
+
+            <div class="data-container">
+
+                <div class="data-card">
+
+                    <div>
+
+                        <h3>
+                            Which bus goes from Mirpur to Motijheel?
+                        </h3>
+
+                        <p>
+                            I want to know which transport is available
+                            for this route.
+                        </p>
+
+                    </div>
+
+                    <div class="card-actions">
+
+                        <button
+                            class="view-btn"
+                            onclick="viewReplies()">
+                            View Replies
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            © 2026 Smart Public Transport System
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

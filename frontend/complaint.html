@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint | Smart Transport System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                Smart Transport
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="transport.html">Transport</a></li>
+                <li><a href="stops.html">Stops</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="passenger.html">Passenger</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="fare.html">Fare</a></li>
+                <li><a href="fare-tracker.html">Fare Tracker</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="complaint.html">Complaint</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="login-btn">Login</button>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Complaint Page -->
+    <main>
+
+        <section class="page-header">
+
+            <h1>Transport Complaint</h1>
+
+            <p>
+                Submit a complaint and track your complaint history.
+            </p>
+
+        </section>
+
+
+        <!-- Complaint Form -->
+        <section class="form-section">
+
+            <h2>Submit Complaint</h2>
+
+            <form id="complaint-form">
+
+                <div class="form-group">
+
+                    <label for="complaint-transport">
+                        Transport
+                    </label>
+
+                    <input
+                        type="text"
+                        id="complaint-transport"
+                        placeholder="Enter transport name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="complaint-category">
+                        Category
+                    </label>
+
+                    <select id="complaint-category" required>
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        <option value="Overcharging">
+                            Overcharging
+                        </option>
+
+                        <option value="Driver Behavior">
+                            Driver Behavior
+                        </option>
+
+                        <option value="Service Delay">
+                            Service Delay
+                        </option>
+
+                        <option value="Vehicle Condition">
+                            Vehicle Condition
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="complaint-description">
+                        Complaint
+                    </label>
+
+                    <input
+                        type="text"
+                        id="complaint-description"
+                        placeholder="Describe your complaint"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+                        Submit Complaint
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="cancel-btn">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Complaint Status -->
+        <section class="data-section">
+
+            <h2>Complaint Status</h2>
+
+            <div class="data-container">
+
+                <div class="data-card">
+
+                    <div>
+
+                        <h3>Example Complaint</h3>
+
+                        <p>
+                            Category: Service Delay
+                        </p>
+
+                        <p>
+                            Status: Pending
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Complaint History -->
+        <section class="data-section">
+
+            <h2>Complaint History</h2>
+
+            <div
+                class="data-container"
+                id="complaint-history">
+
+                <div class="data-card">
+
+                    <div>
+
+                        <h3>Complaint #001</h3>
+
+                        <p>
+                            Transport: Example Bus
+                        </p>
+
+                        <p>
+                            Category: Vehicle Condition
+                        </p>
+
+                        <p>
+                            Status: Resolved
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Smart Public Transport System
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

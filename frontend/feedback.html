@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback | Smart Transport System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                Smart Transport
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="transport.html">Transport</a></li>
+                <li><a href="stops.html">Stops</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="passenger.html">Passenger</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="fare.html">Fare</a></li>
+                <li><a href="fare-tracker.html">Fare Tracker</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="complaint.html">Complaint</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="login-btn">Login</button>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Feedback Page -->
+    <main>
+
+        <section class="page-header">
+
+            <h1>Transport Feedback</h1>
+
+            <p>
+                Rate your transport experience and share your comments.
+            </p>
+
+        </section>
+
+
+        <!-- Feedback Form -->
+        <section class="form-section">
+
+            <h2>Give Feedback</h2>
+
+            <form id="feedback-form">
+
+                <div class="form-group">
+
+                    <label for="feedback-transport">
+                        Transport
+                    </label>
+
+                    <input
+                        type="text"
+                        id="feedback-transport"
+                        placeholder="Enter transport name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="feedback-rating">
+                        Rating
+                    </label>
+
+                    <select id="feedback-rating" required>
+
+                        <option value="">
+                            Select rating
+                        </option>
+
+                        <option value="1">1 - Very Poor</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="3">3 - Average</option>
+                        <option value="4">4 - Good</option>
+                        <option value="5">5 - Excellent</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="feedback-comment">
+                        Comment
+                    </label>
+
+                    <input
+                        type="text"
+                        id="feedback-comment"
+                        placeholder="Write your feedback"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+                        Submit Feedback
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="cancel-btn">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Average Rating -->
+        <section class="data-section">
+
+            <h2>Average Rating</h2>
+
+            <div class="data-container">
+
+                <div class="data-card">
+
+                    <div>
+
+                        <h3>Current Average Rating</h3>
+
+                        <p id="average-rating">
+                            4.0 / 5
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Feedback List -->
+        <section class="data-section">
+
+            <h2>Feedback List</h2>
+
+            <div
+                class="data-container"
+                id="feedback-list">
+
+                <div class="data-card">
+
+                    <div>
+
+                        <h3>Example Transport</h3>
+
+                        <p>
+                            Rating: 4 / 5
+                        </p>
+
+                        <p>
+                            Good service and comfortable journey.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Smart Public Transport System
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

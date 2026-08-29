@@ -719,3 +719,80 @@ function viewReplies() {
         "Reply 2: Check the route information for the latest details."
     );
 }
+
+// =========================
+// DAY 5 — FEEDBACK
+// =========================
+
+const feedbackForm =
+    document.getElementById("feedback-form");
+
+if (feedbackForm) {
+
+    feedbackForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const transport =
+            document.getElementById("feedback-transport").value;
+
+        const rating =
+            document.getElementById("feedback-rating").value;
+
+        const comment =
+            document.getElementById("feedback-comment").value;
+
+        console.log("Feedback Information:");
+        console.log("Transport:", transport);
+        console.log("Rating:", rating);
+        console.log("Comment:", comment);
+
+        alert(
+            "Feedback submitted successfully!\n\n" +
+            "Transport: " + transport + "\n" +
+            "Rating: " + rating + "/5\n" +
+            "Comment: " + comment
+        );
+
+        feedbackForm.reset();
+    });
+}
+
+// =========================
+// DAY 5 — COMPLAINT
+// =========================
+
+const complaintForm =
+    document.getElementById("complaint-form");
+
+if (complaintForm) {
+
+    complaintForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const transport =
+            document.getElementById("complaint-transport").value;
+
+        const category =
+            document.getElementById("complaint-category").value;
+
+        const description =
+            document.getElementById("complaint-description").value;
+
+        console.log("Complaint Information:");
+        console.log("Transport:", transport);
+        console.log("Category:", category);
+        console.log("Description:", description);
+
+        alert(
+            "Complaint submitted successfully!\n\n" +
+            "Transport: " + transport + "\n" +
+            "Category: " + category + "\n" +
+            "Complaint: " + description + "\n" +
+            "Status: Pending"
+        );
+
+        complaintForm.reset();
+    });
+}

@@ -796,3 +796,133 @@ if (complaintForm) {
         complaintForm.reset();
     });
 }
+// =========================
+// DAY 6 — LOGIN
+// =========================
+
+const loginForm =
+    document.getElementById("login-form");
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("login-email").value;
+
+        const password =
+            document.getElementById("login-password").value;
+
+        console.log("Login Information:");
+        console.log("Email:", email);
+
+        if (email && password) {
+
+            alert("Login form submitted successfully!");
+
+        }
+
+    });
+}
+// =========================
+// DAY 6 — REGISTRATION
+// =========================
+
+const registerForm =
+    document.getElementById("register-form");
+
+if (registerForm) {
+
+    registerForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("register-name").value;
+
+        const email =
+            document.getElementById("register-email").value;
+
+        const password =
+            document.getElementById("register-password").value;
+
+        console.log("Registration Information:");
+        console.log("Name:", name);
+        console.log("Email:", email);
+
+        if (name && email && password) {
+
+            alert("Registration form submitted successfully!");
+
+            registerForm.reset();
+        }
+
+    });
+}
+// =========================
+// DAY 6 — LOGOUT
+// =========================
+
+function logoutUser() {
+
+    localStorage.removeItem("access_token");
+
+    alert("Logged out successfully!");
+
+    window.location.href = "login.html";
+}
+// =========================
+// DAY 6 — LOGIN STATE
+// =========================
+
+function checkLoginState() {
+
+    const token = localStorage.getItem("access_token");
+
+    const loginButton =
+        document.querySelector(".login-btn");
+
+    if (!loginButton) {
+        return;
+    }
+
+    if (token) {
+
+        loginButton.textContent = "Logout";
+        loginButton.onclick = logoutUser;
+
+    } else {
+
+        loginButton.textContent = "Login";
+        loginButton.onclick = function() {
+            window.location.href = "login.html";
+        };
+
+    }
+}
+
+
+// Check login state when page loads
+document.addEventListener("DOMContentLoaded", () => {
+    checkLoginState();
+});
+
+
+// =========================
+// DAY 6 — PROTECTED PAGES
+// =========================
+
+function requireLogin() {
+
+    const token =
+        localStorage.getItem("access_token");
+
+    if (!token) {
+
+        alert("Please login first.");
+
+        window.location.href = "login.html";
+    }
+}

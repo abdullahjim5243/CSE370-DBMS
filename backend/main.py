@@ -1465,24 +1465,45 @@ def create_student_verification(
     current_user=Depends(get_current_user),
     db=Depends(get_db)
 ):
-
-    cursor = db.cursor()
+    cursor = db.cursor(dictionary=True)
 
     user_id = current_user["user_id"]
+
+    # Check whether this user already submitted verification
+    cursor.execute(
+        """
+        SELECT verification_id
+        FROM student_verifications
+        WHERE user_id = %s
+        """,
+        (user_id,)
+    )
+
+    existing_verification = cursor.fetchone()
+
+    if existing_verification is not None:
+        cursor.close()
+
+        raise HTTPException(
+            status_code=400,
+            detail="Student verification already submitted"
+        )
 
     sql = """
         INSERT INTO student_verifications
         (
             student_id_number,
-            university_name,
+            institution_name,
+            id_card_url,
             user_id
         )
-        VALUES (%s, %s, %s)
+        VALUES (%s, %s, %s, %s)
     """
 
     values = (
         verification.student_id_number,
-        verification.university_name,
+        verification.institution_name,
+        verification.id_card_url,
         user_id
     )
 
@@ -1497,32 +1518,32 @@ def create_student_verification(
     return {
         "message": "Student verification submitted successfully",
         "verification_id": verification_id,
-        "user_id": user_id
+        "status": "PENDING"
     }
-
 
 # ADMIN ONLY
 @app.get("/student-verifications")
 def get_student_verifications(
-    admin_user=Depends(require_admin),
+    current_user=Depends(require_admin),
     db=Depends(get_db)
 ):
-
     cursor = db.cursor(dictionary=True)
 
     sql = """
         SELECT
             sv.verification_id,
             sv.student_id_number,
-            sv.university_name,
-            sv.discount_approved,
+            sv.institution_name,
+            sv.id_card_url,
+            sv.verification_status,
             sv.user_id,
+
             u.name AS user_name,
             u.email
 
-        FROM student_verifications sv
+        FROM student_verifications AS sv
 
-        JOIN users u
+        JOIN users AS u
             ON sv.user_id = u.user_id
 
         ORDER BY sv.verification_id DESC
@@ -1536,29 +1557,29 @@ def get_student_verifications(
 
     return verifications
 
-
 # ADMIN ONLY
 @app.put("/student-verifications/{verification_id}/approve")
 def approve_student_verification(
     verification_id: int,
-    admin_user=Depends(require_admin),
+    current_user=Depends(require_admin),
     db=Depends(get_db)
 ):
-
-    cursor = db.cursor()
+    cursor = db.cursor(dictionary=True)
 
     cursor.execute(
         """
-        SELECT verification_id
+        SELECT
+            verification_id,
+            verification_status
         FROM student_verifications
         WHERE verification_id = %s
         """,
         (verification_id,)
     )
 
-    existing_verification = cursor.fetchone()
+    verification = cursor.fetchone()
 
-    if existing_verification is None:
+    if verification is None:
 
         cursor.close()
 
@@ -1570,7 +1591,7 @@ def approve_student_verification(
     cursor.execute(
         """
         UPDATE student_verifications
-        SET discount_approved = 1
+        SET verification_status = 'VERIFIED'
         WHERE verification_id = %s
         """,
         (verification_id,)
@@ -1582,10 +1603,9 @@ def approve_student_verification(
 
     return {
         "message": "Student verification approved successfully",
-        "verification_id": verification_id
+        "verification_id": verification_id,
+        "verification_status": "VERIFIED"
     }
-
-
 # =========================================================
 # FARE MANAGEMENT
 # =========================================================
@@ -1956,8 +1976,13 @@ def student_fare_lookup(
 
     cursor = db.cursor(dictionary=True)
 
-    # user_id now comes from JWT
+    # user_id comes from the JWT
     user_id = current_user["user_id"]
+
+
+    # =====================================================
+    # 1. FIND THE FARE FOR THE SELECTED JOURNEY
+    # =====================================================
 
     fare_sql = """
         SELECT
@@ -1996,6 +2021,8 @@ def student_fare_lookup(
 
     fare_record = cursor.fetchone()
 
+
+    # If no fare exists for this journey
     if fare_record is None:
 
         cursor.close()
@@ -2005,8 +2032,13 @@ def student_fare_lookup(
             detail="Fare not found"
         )
 
+
+    # =====================================================
+    # 2. CHECK THE LOGGED-IN USER'S STUDENT VERIFICATION
+    # =====================================================
+
     verification_sql = """
-        SELECT discount_approved
+        SELECT verification_status
         FROM student_verifications
         WHERE user_id = %s
     """
@@ -2018,14 +2050,25 @@ def student_fare_lookup(
 
     verification_record = cursor.fetchone()
 
-    is_student_approved = (
+
+    # User is considered a verified student only if:
+    #
+    # 1. A verification record exists
+    # 2. verification_status is VERIFIED
+
+    is_student_verified = (
         verification_record is not None
-        and verification_record["discount_approved"] == 1
+        and verification_record["verification_status"] == "VERIFIED"
     )
+
+
+    # =====================================================
+    # 3. DECIDE WHICH FARE APPLIES
+    # =====================================================
 
     if (
         fare_record["transport_type"] == "BUS"
-        and is_student_approved
+        and is_student_verified
         and fare_record["student_fare"] is not None
     ):
 
@@ -2037,7 +2080,13 @@ def student_fare_lookup(
         applicable_fare = fare_record["standard_fare"]
         fare_type = "STANDARD"
 
+
     cursor.close()
+
+
+    # =====================================================
+    # 4. RETURN THE RESULT
+    # =====================================================
 
     return {
         "fare_id": fare_record["fare_id"],
@@ -2055,7 +2104,6 @@ def student_fare_lookup(
         "applicable_fare": applicable_fare,
         "fare_type": fare_type
     }
-
 
 # =========================================================
 # CROWDSOURCED FARE TRACKER

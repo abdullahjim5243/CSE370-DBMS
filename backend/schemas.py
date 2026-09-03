@@ -66,7 +66,8 @@ class LoginRequest(BaseModel):
 
 class StudentVerificationCreate(BaseModel):
     student_id_number: str
-    university_name: str
+    institution_name: str
+    id_card_url: str | None = None
 
 
 # =========================
